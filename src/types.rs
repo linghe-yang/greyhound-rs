@@ -1,10 +1,12 @@
-use crypto::rq::Rq;
+use crypto::rq::{Rq, N};
 use nalgebra::DVector;
 use serde::de::{SeqAccess, Visitor};
 use serde::ser::SerializeStruct;
 use serde::{de, Deserialize, Deserializer, Serialize, Serializer};
 use std::cmp::Ordering;
 use std::fmt;
+
+pub const RQ_BYTES: usize = N as usize * size_of::<i32>();
 
 #[derive(Clone, PartialEq, Debug, PartialOrd, Hash, Eq)]
 pub struct GHProof {
@@ -153,4 +155,17 @@ impl<'de> Deserialize<'de> for GHProof {
     }
 }
 
+
+impl GHProof {
+    pub fn size_bytes(&self) -> usize {
+        let rq_bytes = RQ_BYTES;
+
+        let len_v     = self.v.len();
+        let len_w     = self.w_hat.len();
+        let len_t     = self.t_hat.len();
+        let len_z     = self.z.len();
+
+        (len_v + len_w + len_t + len_z) * rq_bytes
+    }
+}
 

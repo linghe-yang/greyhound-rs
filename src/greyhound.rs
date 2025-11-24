@@ -276,7 +276,7 @@ mod test_greyhound {
     use crypto::rq::{Rq, Q};
     use crypto::traits::Group;
     use crypto::zq::Zq;
-    use crate::types::GHProof;
+    use crate::types::{GHProof, RQ_BYTES};
 
     #[test]
     fn test() {
@@ -325,6 +325,9 @@ mod test_greyhound {
         }
         let duration = start.elapsed();
         println!("eval time for {} parties: {:?}", (3 * m_max / 2 + 1), duration);
+        let size_mb_eval = temp[0].2.size_bytes();
+        println!("size of a single proof: {}KB", size_mb_eval/1024);
+        println!("size of a single eval point: {}KB", RQ_BYTES/1024);
 
         let (x, y, proof) = &temp[0];
         let start = Instant::now();
