@@ -30,7 +30,8 @@ pub fn gadget_decompose(b: i32, m: usize, f: &DVector<Rq>) -> DVector<Rq> {
             // c = sum_{k=0}^{δ-1} u_k * b^k
             for k in 0..delta {
                 let u_k = c % b;
-                s[k * m + i].poly.coeffs[j] = u_k;
+                // s[k * m + i].poly.coeffs[j] = u_k;
+                s[i * delta + k].poly.coeffs[j] = u_k;
                 c /= b;
             }
 
@@ -58,7 +59,8 @@ pub fn gadget_reconstruct(b: i32, m: usize, s: &DVector<Rq>) -> DVector<Rq> {
     for i in 0..m {
         let mut sum = Rq::zero(0);
         for k in 0..delta {
-            let s_ki = s[k * m + i];
+            // let s_ki = s[k * m + i];
+            let s_ki = s[i * delta + k];
             let term = s_ki * Zq::new(b.pow(k as u32));
             sum = sum + term;
         }
