@@ -44,7 +44,7 @@ pub fn gadget_decompose(b: i32, m: usize, f: &DVector<Rq>) -> DVector<Rq> {
 }
 
 
-pub fn gadget_matrix_multiply(b: i32, m: usize,s: &DVector<Rq>) -> DVector<Rq> {
+pub fn gadget_reconstruct(b: i32, m: usize, s: &DVector<Rq>) -> DVector<Rq> {
     assert!(b >= 2, "b must >= 2");
 
     // δ = floor(log_b q)

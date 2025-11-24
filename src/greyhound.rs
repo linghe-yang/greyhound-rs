@@ -114,7 +114,7 @@ impl GreyHound {
         for i in 0..self.r {
             let (s_i, _) = &st[i];
             // Compute G_{b0,m} s_i
-            let g_s_i = gadget_matrix_multiply(self.b0, self.m, s_i);
+            let g_s_i = gadget_reconstruct(self.b0, self.m, s_i);
             // Compute w[i] = a^T (G_{b0,m} s_i)
             for j in 0..self.m {
                 w[i] = w[i] + g_s_i[j] * a[j]; // Rq: Mul<Zq>
@@ -221,7 +221,7 @@ impl GreyHound {
         }
 
         // Check 3: b^T G_{b1,r} w_hat = y
-        let g_w_hat = gadget_matrix_multiply(self.b1, self.r, w_hat);
+        let g_w_hat = gadget_reconstruct(self.b1, self.r, w_hat);
         let mut b_g_w = Rq::zero(0);
         for i in 0..self.r {
             b_g_w = b_g_w + g_w_hat[i] * b[i]; // Rq: Mul<Zq>
@@ -236,7 +236,7 @@ impl GreyHound {
             c_g_w = c_g_w + g_w_hat[i] * c[i]; // Rq: Mul<Zq>
         }
 
-        let g_z = gadget_matrix_multiply(self.b0, self.m, z);
+        let g_z = gadget_reconstruct(self.b0, self.m, z);
         let mut a_g_z = Rq::zero(0);
         for j in 0..self.m {
             a_g_z = a_g_z + g_z[j] * a[j]; // Rq: Mul<Zq>
@@ -254,7 +254,7 @@ impl GreyHound {
             for j in 0..(self.n * delta) {
                 t_hat_i[j] = t_hat[i * self.n * delta + j];
             }
-            let g_t_hat_i = gadget_matrix_multiply(self.b1, self.n, &t_hat_i);
+            let g_t_hat_i = gadget_reconstruct(self.b1, self.n, &t_hat_i);
             for j in 0..self.n {
                 c_g_t[j] = c_g_t[j] + g_t_hat_i[j] * c[i]; // Rq: Mul<Zq>
             }
