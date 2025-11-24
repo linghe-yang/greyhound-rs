@@ -283,8 +283,8 @@ mod test_greyhound {
         let mut rng = thread_rng();
         // Parameter settings
         let n = 18;
-        let m = 20;
-        let r = 4;
+        let m = 21;
+        let r = 2;
         let b0 = 6;
         let b1 = 6;
         let m_max = m * r;
